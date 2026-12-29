@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as TimerCore
 
@@ -21,8 +22,8 @@ BarWidget {
     && TimerCore.TimerState.completed
   readonly property color pomodoroPhaseColor: root.pomodoroBreak
     ? TimerCore.TimerState.pomodoroBreakColor
-    : Color.accent
-  readonly property color alarmCueColor: root.bar ? root.bar.urgent : Color.urgent
+    : Commons.Color.accent
+  readonly property color alarmCueColor: root.bar ? root.bar.urgent : Commons.Color.urgent
 
   function configuredInt(primary, alias, fallback, minimum, maximum) {
     var parsed = Number(root.setting(primary, root.setting(alias, fallback)))

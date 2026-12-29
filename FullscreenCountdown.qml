@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 PanelWindow {
@@ -63,7 +64,7 @@ PanelWindow {
 
       Text {
         text: root.completed ? "TIME IS UP" : "BREAK TIMER"
-        color: root.completed ? Color.accent : root.onScrimDim
+        color: root.completed ? Commons.Color.accent : root.onScrimDim
         font.family: root.fontFamily
         font.pixelSize: Style.font.subtitle
         font.bold: true
@@ -112,7 +113,7 @@ PanelWindow {
           width: root.progress <= 0 ? 0 : Math.max(height, parent.width * root.progress)
           height: parent.height
           radius: height / 2
-          color: Color.accent
+          color: Commons.Color.accent
           Behavior on width { NumberAnimation { duration: 90 } }
         }
       }

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as TimerCore
 
@@ -14,7 +15,7 @@ Panel {
   property var anchorItem: null
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property bool canEditMajorTime: !TimerCore.TimerState.running
     && TimerCore.TimerState.storedElapsedMs === 0
@@ -567,7 +568,7 @@ Panel {
                 : Math.max(height, parent.width * TimerCore.TimerState.progress)
               height: parent.height
               radius: height / 2
-              color: Color.accent
+              color: Commons.Color.accent
               Behavior on width { NumberAnimation { duration: 90 } }
             }
           }
@@ -877,7 +878,7 @@ Panel {
                   height: width
                   radius: width / 2
                   color: index < TimerCore.TimerState.pomodoroCompletedCycles
-                    ? Color.accent
+                    ? Commons.Color.accent
                     : Qt.rgba(root.contentForeground.r, root.contentForeground.g, root.contentForeground.b, 0.24)
                 }
               }
